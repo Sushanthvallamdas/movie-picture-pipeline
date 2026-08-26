@@ -82,7 +82,7 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           docker build \
-            --build-arg=REACT_APP_MOVIE_API_URL=http://localhost:5000 \
+            --build-arg=REACT_APP_MOVIE_API_URL=http://ad69dde64c2a74541825b5fdb43d51fc-1458703905.us-east-1.elb.amazonaws.com \
             --tag=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
 
@@ -118,4 +118,4 @@ jobs:
         run: |
           cd k8s
           kustomize edit set image frontend=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
-          kustomize build | kubectl apply -f - 
+          kustomize build | kubectl apply -f -
